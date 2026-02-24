@@ -1,0 +1,59 @@
+<link rel="stylesheet" href="styles.css">
+<section class="subscription-page">
+    <h1>Choose Your Plan</h1>
+  
+    <div class="pricing-container">
+  
+      <div class="plan-card">
+        <h2>Free</h2>
+        <p class="price">₹0<span>/month</span></p>
+        <ul>
+          <li>✔ Meal Tracking</li>
+          <li>✔ Basic Nutrition Insights</li>
+          <li>✖ AI Smart Recommendations</li>
+        </ul>
+        <button class="btn">Current Plan</button>
+      </div>
+  
+      <div class="plan-card popular">
+        <div class="badge">Most Popular</div>
+        <h2>Pro</h2>
+        <p class="price">₹499<span>/month</span></p>
+        <ul>
+          <li>✔ Everything in Free</li>
+          <li>✔ AI Auto Meal Planner</li>
+          <li>✔ Personalized Macros</li>
+        </ul>
+        <button onclick="subscribe('pro')" class="btn btn-primary">Upgrade</button>
+      </div>
+  
+      <div class="plan-card">
+        <h2>Elite</h2>
+        <p class="price">₹999<span>/month</span></p>
+        <ul>
+          <li>✔ Everything in Pro</li>
+          <li>✔ 10% Discount on Meals</li>
+          <li>✔ Priority Support</li>
+        </ul>
+        <button onclick="subscribe('elite')" class="btn btn-primary">Upgrade</button>
+      </div>
+  
+    </div>
+  </section>  
+<script>
+async function subscribe(plan) {
+  const token = localStorage.getItem("authToken");
+
+  const res = await fetch("/api/subscribe", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    },
+    body: JSON.stringify({ plan })
+  });
+
+  const data = await res.json();
+  alert(data.message);
+}
+</script>
